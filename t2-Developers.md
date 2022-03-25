@@ -11,6 +11,13 @@ Welcome to the API docs for T2 World. We aim to highlight all the endpoints whic
 
 # t2 Smart Contracts
 ## Introduction
+## Modules
+### TXT Contract
+### Governance Contract
+### Passport Contract
+### Territory Contract
+### Item Contract
+
 ## Interface
 ### TXT Contract
 ### Governance Contract
