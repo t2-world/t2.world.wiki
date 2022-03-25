@@ -17,6 +17,7 @@ Welcome to the API docs for T2 World. We aim to highlight all the endpoints whic
 ### Passport Contract
 ### Territory Contract
 ### Item Contract
+### T2World Contract
 
 ## Interface
 ### TXT Contract
@@ -24,4 +25,4 @@ Welcome to the API docs for T2 World. We aim to highlight all the endpoints whic
 ### Passport Contract
 ### Territory Contract
 ### Item Contract
-
+### T2World Contract
