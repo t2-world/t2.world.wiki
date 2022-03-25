@@ -11,15 +11,22 @@ Welcome to the API docs for T2 World. We aim to highlight all the endpoints whic
 
 # t2 Smart Contracts
 ## Introduction
+There are six contracts for T2 World.
 ## Modules
 ### TXT Contract
+This contract is for TXT token. It's a ERC20 token.
 ### Governance Contract
+This contract is for governance token. It's a ERC20 token.
 ### Passport Contract
+This contract is for passport token. It's a ERC721 token.
 ### Territory Contract
+This contract is for territories in T2 World.
 ### Item Contract
+This contract is for items in T2 World.
 ### T2World Contract
+This contract is for the public apis in T2 World.
 
-## Interface
+## Interfaces
 ### TXT Contract
 ### Governance Contract
 ### Passport Contract
