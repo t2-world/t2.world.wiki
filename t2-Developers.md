@@ -94,7 +94,16 @@ This contract is for items in T2 World.
         uint256 receivedToken;
         uint256 shouldReceiveToken;
     }
+    
+    using Counters for Counters.Counter;
+    
+    Item[] _items;
+    uint256 _itemCount = 0;
+    // mapping(uint256 => Item) _items;
 
+    // TODO: should be private
+    // uint256 _itemId;
+    Counters.Counter _itemIds;
 
 ### T2World Contract
 This contract is for the public apis in T2 World.
