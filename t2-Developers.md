@@ -22,15 +22,15 @@ This contract is for passport token. It's a ERC721 token.
 
 `
 
-struct PassportDetail {
-    address owner;
-    string title;
-    string detail; 
-    // or fixed/unfixed
-    uint reputation; 
-    bool isActive;
-}
-using Counters for Counters.Counter;
+    struct PassportDetail {
+        address owner;
+        string title;
+        string detail; 
+        // or fixed/unfixed
+        uint reputation; 
+        bool isActive;
+    }
+    using Counters for Counters.Counter;
    
     mapping(uint256 => PassportDetail) _passports;
 
