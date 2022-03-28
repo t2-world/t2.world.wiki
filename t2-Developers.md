@@ -60,40 +60,41 @@ This contract is for territories in T2 World.
 This contract is for items in T2 World.
 
     struct Version {
-    // hh for hash
-    string hh;
-    uint256 time;
+        // hh for hash
+        string hh;
+        uint256 time;
     }
 
     struct Item {
-    uint256 id;
-    // TODO uint => uint16, maybe less gas
-    uint256 territory;
-    string title;
-    // string author;
-    address author;
-    bool isListed;
-    bool isActive;
-    Version[] versions;
-    uint256 versionCount;
+        uint256 id;
+        // TODO uint => uint16, maybe less gas
+        uint256 territory;
+        string title;
+        // string author;
+        address author;
+        bool isListed;
+        bool isActive;
+        Version[] versions;
+        uint256 versionCount;
     }
 
     struct ItemVotingInfo {
-    uint256 id;
-    uint256 votingCount;
-    uint256 votingWeight;
+        uint256 id;
+        uint256 votingCount;
+        uint256 votingWeight;
     }
 
     struct ItemStakeInfo {
-    uint256 id;
-    uint256 stakeWeight;
+        uint256 id;
+        uint256 stakeWeight;
     }
 
     struct ReceiveInfo {
-    address stakeHolder;
-    uint256 receivedToken;
-    uint256 shouldReceiveToken;
+        address stakeHolder;
+        uint256 receivedToken;
+        uint256 shouldReceiveToken;
     }
+
 
 ### T2World Contract
 This contract is for the public apis in T2 World.
