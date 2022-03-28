@@ -108,6 +108,24 @@ This contract is for items in T2 World.
 ### T2World Contract
 This contract is for the public apis in T2 World.
 
+    TXTContract _TXTContract;
+    GovernanceContract _governanceContract;
+    PassportContract _passportContract;
+
+    //territories
+    TerritoryContract _territoryContract;
+    // address _territoryAddress;
+
+    uint256 _territoryId;
+    // mapping(uint => Territory) _territories;
+    Territory[] _territories;
+
+    //items
+    ItemContract _itemContract;
+
+    // users
+    address[] users;
+
 ## Interfaces
 ### TXT Contract
 ### Governance Contract
