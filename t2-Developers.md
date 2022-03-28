@@ -21,6 +21,7 @@ This contract is for governance token. It's a ERC20 token.
 This contract is for passport token. It's a ERC721 token.
 
 `
+
 struct PassportDetail {
     address owner;
     string title;
