@@ -19,6 +19,25 @@ This contract is for TXT token. It's a ERC20 token.
 This contract is for governance token. It's a ERC20 token.
 ### Passport Contract
 This contract is for passport token. It's a ERC721 token.
+`
+struct PassportDetail {
+    address owner;
+    string title;
+    string detail; 
+    // or fixed/unfixed
+    uint reputation; 
+    bool isActive;
+}
+using Counters for Counters.Counter;
+   
+    mapping(uint256 => PassportDetail) _passports;
+
+    // TODO: should be private
+    // uint256 _tokenId;
+    Counters.Counter _tokenIds;
+    uint256 _passportCount;
+
+`
 ### Territory Contract
 This contract is for territories in T2 World.
 ### Item Contract
