@@ -28,6 +28,7 @@ This contract is for passport token. It's a ERC721 token.
         uint reputation; 
         bool isActive;
     }
+
     using Counters for Counters.Counter;
    
     mapping(uint256 => PassportDetail) _passports;
@@ -47,6 +48,13 @@ This contract is for territories in T2 World.
         uint256 id;
         address creator;
     }
+
+    // TODO: id => uint256?
+    uint256 _territoryId;
+    // mapping(uint => Territory) _territories;
+    Territory[] _territories;
+
+    // address _owner;
 
 ### Item Contract
 This contract is for items in T2 World.
