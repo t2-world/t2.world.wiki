@@ -40,6 +40,14 @@ This contract is for passport token. It's a ERC721 token.
 
 ### Territory Contract
 This contract is for territories in T2 World.
+
+    struct Territory {
+        string name;
+        // TODO uint256 => uint16, maybe less gas
+        uint256 id;
+        address creator;
+    }
+
 ### Item Contract
 This contract is for items in T2 World.
 ### T2World Contract
