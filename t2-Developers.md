@@ -130,6 +130,126 @@ This contract is for the public apis in T2 World.
 ### TXT Contract
 ### Governance Contract
 ### Passport Contract
+
+    interface IPassportContract {
+
+        function createPassport(address sender, string memory title, string memory detail, uint reputation) external;
+
+        function getPassports() external returns(PassportDetail[] memory);
+
+    }
+
 ### Territory Contract
+
+    interface ITerritoryContract {
+
+        event callEventInTerritory(address sender, address origin, address from);
+
+        // function createTerritory(string memory name) payable external returns(bool);
+
+        function createTerritory(address sender, string memory name) external returns(bool);
+
+        function hasTerrtory(uint id) external returns(bool); 
+
+        function getTerritory(uint id) external returns(Territory memory);
+
+        function getTerritoryList() external returns(Territory[] memory);
+    }
+
 ### Item Contract
+
+    interface IItemContract {
+
+        event VotingItem(address sender, uint256 itemId, uint256 votingToken);
+
+        event StakeItem(address sender, uint256 itemId, uint256 stakeToken);
+
+        event PrepareReceive();
+
+        event WithDraw(address sender);
+
+        function createItem(uint256 territory, string memory title, address author, string memory hh) external;
+
+        function updateItem(uint256 id, string memory title, string memory hh) external;
+
+        function getItem(uint256 id) external returns(Item memory);
+
+        function getItemList() external returns(Item[] memory);
+
+        function getItemListByTerritory(uint territory) external returns(Item[] memory);
+        // voting
+        // TODO: change public to private
+        function _setVotingGate(uint256 votingGate) external; 
+
+        // TODO: change public to private
+        function _getVotingGate() external returns(uint256);
+
+        // TODO: change public to private
+        function _setVotingWeight(uint256 votingWeight) external;
+
+        // TODO: change public to private
+        function _getVotingWeight() external returns(uint256);
+
+        function votingItem(address sender, uint256 itemId, uint256 votingToken) external;
+
+        function getVotingInfo() external returns(ItemVotingInfo[] memory) ;
+
+        function stakeItem(address sender, uint256 itemId, uint256 stakeToken) external;
+
+        function getStakeInfo() external returns(ItemStakeInfo[] memory);
+
+        function prepareReceiveTokens() external;
+
+        function getReceiveInfo() external returns(ReceiveInfo[] memory);
+
+        function withDraw(address sender) external;
+    }
+
 ### T2World Contract
+
+    interface IT2World {
+    
+        event callEventInT2World(address sender, address origin, address from);
+
+        // Territory
+        // function createTerritory(string memory name) payable external;
+        function createTerritory(string memory name) external;
+
+        // function createTerritoryBySender(string memory name) external;
+
+        function getTerritories() external returns(Territory[] memory);
+
+        // Item
+        // function createItem(uint territory, string memory title, address author, string memory hash) external;
+        function createItem(uint territory, string memory title, string memory hash) external;
+
+        function updateItem(uint id, string memory title, string memory hash) external;
+
+        function getItems() external returns(Item[] memory);
+
+        function getItemsByTerritory(uint territory) external returns(Item[] memory);
+
+        // Passport 
+        function createPassport(string memory title, string memory detail, uint score) external;
+
+        function getPassports() external returns(PassportDetail[] memory);
+
+        // Voting
+        function votingItem(uint256 itemId, uint256 votingToken) external;
+
+        function getVotingInfo() external returns(ItemVotingInfo[] memory);
+
+        // Stake
+        function stakeItem(uint256 itemId, uint256 stakeToken) external;
+
+        function getStatkeInfo() external returns(ItemStakeInfo[] memory);
+
+        // Receive
+        function prepareReceiveTokens() external;
+
+        function getReceiveInfo() external returns(ReceiveInfo[] memory);
+
+        function withDraw() external;
+
+    }
+
