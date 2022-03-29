@@ -55,23 +55,28 @@ use uitls Counter to make new passport token id.
 
 **createPassport**
 function head
+
     function createPassport(address sender, string memory title, string memory detail, uint reputation) public;
 
 * parameters
-    * sender
-    * title
-    * detail
-    * reputation
+    * sender 创建passport的用户的合约地址
+    * title 新的passport的标题
+    * detail 新的passport的详情
+    * reputation the reputation of the new passport
 
 description
-the function receives the details of a passport and create the passport.
+the function receives the details of a new passport and create it.
 
 **getPassports**
  function head
+
     function getPassports() view public returns(PassportDetail[] memory);
+
 *returns
     *a list of all the passports.
 
+description
+返回所有的passport组成的列表。
 
 ## Territory Contract
 This contract is for territories in T2 World.
