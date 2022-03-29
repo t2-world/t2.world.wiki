@@ -12,12 +12,14 @@ Welcome to the API docs for T2 World. We aim to highlight all the endpoints whic
 # t2 Smart Contracts
 ## Introduction
 There are six contracts for T2 World.
-## Modules
-### TXT Contract
+
+## TXT Contract
 This contract is for TXT token. It's a ERC20 token.
-### Governance Contract
+
+## Governance Contract
 This contract is for governance token. It's a ERC20 token.
-### Passport Contract
+
+## Passport Contract
 This contract is for passport token. It's a ERC721 token.
 
 PassportDetail struct is use to record the detail of passport.
@@ -45,7 +47,7 @@ use uitls Counter to make new passport token id.
     Counters.Counter _tokenIds;
 
 
-### Territory Contract
+## Territory Contract
 This contract is for territories in T2 World.
 
 PassportDetail struct is use to record the detail of passport.
@@ -68,7 +70,7 @@ _territoryId is use to make new territory ID.
     uint256 _territoryId;
     // address _owner;
 
-### Item Contract
+## Item Contract
 This contract is for items in T2 World.
 
 The Version is use to record the content of each item.
@@ -130,7 +132,7 @@ use Counter to make new item ID.
     using Counters for Counters.Counter;
     Counters.Counter _itemIds;
 
-### T2World Contract
+## T2World Contract
 This contract is for the public apis in T2 World.
 
 The three smart contracts for tokens. These is use to record the address of the smart contracts.
