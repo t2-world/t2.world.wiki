@@ -20,6 +20,8 @@ This contract is for governance token. It's a ERC20 token.
 ### Passport Contract
 This contract is for passport token. It's a ERC721 token.
 
+PassportDetail struct is use for record the detail of passport.
+
     struct PassportDetail {
         address owner;
         string title;
@@ -29,16 +31,16 @@ This contract is for passport token. It's a ERC721 token.
         bool isActive;
     }
 
-PassportDetail struct is use for record the detail of passport.
-
-    using Counters for Counters.Counter;
-   
+_passports mapping record the detail of passport by id.
+    // passport id => passport detail
     mapping(uint256 => PassportDetail) _passports;
+    uint256 _passportCount;
 
+use uitls Counter to make new passport token id.
+    using Counters for Counters.Counter;
     // TODO: should be private
     // uint256 _tokenId;
     Counters.Counter _tokenIds;
-    uint256 _passportCount;
 
 
 ### Territory Contract
