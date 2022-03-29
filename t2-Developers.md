@@ -51,12 +51,12 @@ the function receives the details of a new passport and create it.
 
 ### getPassports
 
- **function head**
+**function head**
 
     function getPassports() view public returns(PassportDetail[] memory);
 
-*returns
-    *a list of all the passports.
+* returns
+    * a list of all the passports.
 
 **description**
 
@@ -75,7 +75,7 @@ This contract is for territories in T2 World.
     * sender
     * name
 
-**description
+**description**
 
 // create a new territory
 
@@ -101,23 +101,24 @@ This contract is for territories in T2 World.
     
     function getTerritory(uint id) external returns(Territory memory);
 
-*parameters
-    *id
+* parameters
+    * id
 
-*returns
+* returns
     * Territory
 
-**description
+**description**
 
 // get territory with the given id.
 
 ### getTerritoryList
 
-**function head
+**function head**
+
     function getTerritoryList() external returns(Territory[] memory);
 
-*returns
-    *list of all the territories
+* returns
+    * list of all the territories
 
 **description**
 
@@ -127,64 +128,192 @@ This contract is for territories in T2 World.
 ## Item Contract
 This contract is for items in T2 World.
 
-The Version is use to record the content of each item.
+### createItem
 
-    struct Version {
-        // hh for hash
-        string hh;
-        uint256 time;
-    }
+**function head**
 
-Item is use to record the detail of each Item.
+     function createItem(uint256 territory, string memory title, address author, string memory hh) public;
 
-    struct Item {
-        uint256 id;
-        // TODO uint => uint16, maybe less gas
-        uint256 territory;
-        string title;
-        // string author;
-        address author;
-        bool isListed;
-        bool isActive;
-        Version[] versions;
-        uint256 versionCount;
-    }
+* parameters
+    * territory
+    * title
+    * author
+    * hh
 
-The Item Voting Info is use to record 每个item的voting总数
+**description**
 
-    struct ItemVotingInfo {
-        uint256 id;
-        uint256 votingCount;
-        uint256 votingWeight;
-    }
+// create a new item.
 
-ItemStakeInfo 用来记录每个Item的stake总数
+### updateItem
 
-    struct ItemStakeInfo {
-        uint256 id;
-        uint256 stakeWeight;
-    }
+**function head**
 
-ReceiveInfo 用来记录每个stakeHolder总共收到的token数量和可以收到但没认领的token数量。
+    function updateItem(uint256 id, string memory title, string memory hh) public;
 
-    struct ReceiveInfo {
-        address stakeHolder;
-        uint256 receivedToken;
-        uint256 shouldReceiveToken;
-    }
-    
-_items array 用来记录所有的Item, _itemCount是item的总数.
+* parameters
+    * id
+    * title
+    * hh
 
-    Item[] _items;
-    uint256 _itemCount = 0;
-    // mapping(uint256 => Item) _items;
+**description**
 
-use Counter to make new item ID.
+// create a new item.
 
-    // TODO: should be private
-    // uint256 _itemId;
-    using Counters for Counters.Counter;
-    Counters.Counter _itemIds;
+### getItem
+
+**function head**
+   function getItem(uint256 id) external returns(Item memory);
+
+* parameters
+    * id
+
+* returns
+    * Item
+
+**description**
+
+// get a item by the given id.
+ 
+### getItemList
+
+**function head**
+
+    function getItemList() external returns(Item[] memory);
+
+* returns
+    * list of items
+
+**description**
+
+// get a list of all the items.
+
+### getItemListByTerritory
+
+**function head**
+
+    function getItemListByTerritory(uint territory) external returns(Item[] memory);
+
+* parameters 
+    * territory
+
+* returns
+    * list of items by territory
+
+**description**
+
+// get a list of items by the given territory id.
+        
+### voting
+       
+**function head**
+
+    function votingItem(address sender, uint256 itemId, uint256 votingToken) public;
+
+* parameters
+    * sender
+    * itemId
+    * votingToken
+
+**description**
+
+// voting tokens to a certain item.
+ 
+### getVotingInfo
+
+**function head**
+
+    function getVotingInfo() view public returns(ItemVotingInfo[] memory) ;
+
+* returns
+    * list of ItemVotingInfo
+
+**description**
+
+// get the voting informations of all the items.
+
+### stakeItem
+
+**function head**
+
+    function stakeItem(address sender, uint256 itemId, uint256 stakeToken) public;
+
+* parameters
+    * sender
+    * itemId
+    * stakeToken
+
+**description**
+
+// stake tokens to a certain item.
+
+### getStakeInfo
+
+**function head**
+
+    function getStakeInfo() view public returns(ItemStakeInfo[] memory);
+
+* returns
+    * list of ItemStakeInfo
+
+**description**
+
+// get the stake informations of all the items.
+
+### prepareReceiveTokens
+
+**function head**
+
+    function prepareReceiveTokens() public;
+
+**description**
+
+// calculate the tokens than all stakeholders should get.
+        
+**description
+
+// get the stake informations of all the items.
+
+### getReceiveInfo
+
+**function head**
+
+    function getReceiveInfo() view public returns(ReceiveInfo[] memory);
+
+* returns
+    * list of ReceiveInfo
+
+**description
+
+// get the receive informations of all the stakeholder.
+        
+### withDraw
+
+**function head**
+
+    function withDraw(address sender) public;
+
+* parameters
+    * sender
+
+**description
+
+// withdraw the token to the sender(user)
+        
+
+ // set the voting gate
+        // TODO: change public to private
+        function _setVotingGate(uint256 votingGate) external; 
+        // get the voting gate
+        // TODO: change public to private
+        function _getVotingGate() external returns(uint256);
+
+        // set the voting weight
+        // TODO: change public to private
+        function _setVotingWeight(uint256 votingWeight) external;
+        // get the voting weight
+        // TODO: change public to private
+        function _getVotingWeight() external returns(uint256);
+
 
 ## T2World Contract
 This contract is for the public apis in T2 World.
@@ -293,6 +422,66 @@ _territoryId is use to make new territory ID.
     }
 
 ### Item Contract
+
+The Version is use to record the content of each item.
+
+    struct Version {
+        // hh for hash
+        string hh;
+        uint256 time;
+    }
+
+Item is use to record the detail of each Item.
+
+    struct Item {
+        uint256 id;
+        // TODO uint => uint16, maybe less gas
+        uint256 territory;
+        string title;
+        // string author;
+        address author;
+        bool isListed;
+        bool isActive;
+        Version[] versions;
+        uint256 versionCount;
+    }
+
+The Item Voting Info is use to record 每个item的voting总数
+
+    struct ItemVotingInfo {
+        uint256 id;
+        uint256 votingCount;
+        uint256 votingWeight;
+    }
+
+ItemStakeInfo 用来记录每个Item的stake总数
+
+    struct ItemStakeInfo {
+        uint256 id;
+        uint256 stakeWeight;
+    }
+
+ReceiveInfo 用来记录每个stakeHolder总共收到的token数量和可以收到但没认领的token数量。
+
+    struct ReceiveInfo {
+        address stakeHolder;
+        uint256 receivedToken;
+        uint256 shouldReceiveToken;
+    }
+    
+_items array 用来记录所有的Item, _itemCount是item的总数.
+
+    Item[] _items;
+    uint256 _itemCount = 0;
+    // mapping(uint256 => Item) _items;
+
+use Counter to make new item ID.
+
+    // TODO: should be private
+    // uint256 _itemId;
+    using Counters for Counters.Counter;
+    Counters.Counter _itemIds;
+
 
     interface IItemContract {
         // events 
