@@ -12,23 +12,29 @@ Welcome to the API docs for T2 World. We aim to highlight all the endpoints whic
 # t2 Smart Contracts
 ## Introduction
 There are six contracts for T2 World.
+
 我们总共为T2 World部署了六个合约，分别是TXT Contract、Passport Contract、Governance Contract、Territory Contract、Item Contract、T2 World Contract。
 前三个合约是为了T2 World中的tokens，Territory Contract和Item Contract是分别用来记录Territory和Item详细信息的合约。T2 World是用来集中调用管理其它合约的总合约。
 
 ## TXT Contract
 This contract is for TXT token. It's a ERC20 token.
+
 这个是用来发布TXT Token的合约，使用的是ERC20协议。
 
 ## Governance Contract
 This contract is for governance token. It's a ERC20 token.
+
 这个是用来发布Governance Token的合约，使用的是ERC20协议。
 
 ## Passport Contract
 This contract is for passport token. It's a ERC721 token.
+
 这个是用来发布Passport Token的合约，这是个NFT合约，使用的是ERC721协议。
 
+### data
 **PassportDetail** 
 PassportDetail struct is use to record the detail of passport.
+
 结构体PassportDetail用来记录passport详情。
 
     struct PassportDetail {
@@ -53,9 +59,9 @@ use uitls Counter to make new passport token id.
     // uint256 _tokenId;
     Counters.Counter _tokenIds;
 
-**createPassport**
+####createPassport
 
-function head
+**function head**
 
     function createPassport(address sender, string memory title, string memory detail, uint reputation) public;
 
@@ -65,20 +71,20 @@ function head
     * detail 新的passport的详情
     * reputation the reputation of the new passport
 
-description
+**description**
 
 the function receives the details of a new passport and create it.
 
-**getPassports**
+####getPassports
 
- function head
+ **function head**
 
     function getPassports() view public returns(PassportDetail[] memory);
 
 *returns
     *a list of all the passports.
 
-description
+**description**
 
 返回所有的passport组成的列表。
 
