@@ -54,6 +54,7 @@ use uitls Counter to make new passport token id.
     Counters.Counter _tokenIds;
 
 **createPassport**
+
 function head
 
     function createPassport(address sender, string memory title, string memory detail, uint reputation) public;
@@ -65,9 +66,11 @@ function head
     * reputation the reputation of the new passport
 
 description
+
 the function receives the details of a new passport and create it.
 
 **getPassports**
+
  function head
 
     function getPassports() view public returns(PassportDetail[] memory);
@@ -76,6 +79,7 @@ the function receives the details of a new passport and create it.
     *a list of all the passports.
 
 description
+
 返回所有的passport组成的列表。
 
 ## Territory Contract
