@@ -59,7 +59,7 @@ use uitls Counter to make new passport token id.
     // uint256 _tokenId;
     Counters.Counter _tokenIds;
 
-####createPassport
+#### createPassport
 
 **function head**
 
@@ -75,7 +75,7 @@ use uitls Counter to make new passport token id.
 
 the function receives the details of a new passport and create it.
 
-####getPassports
+#### getPassports
 
  **function head**
 
