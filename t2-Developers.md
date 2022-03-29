@@ -71,11 +71,15 @@ _territoryId is use to make new territory ID.
 ### Item Contract
 This contract is for items in T2 World.
 
+The Version is use to record the content of each item.
+
     struct Version {
         // hh for hash
         string hh;
         uint256 time;
     }
+
+Item is use to record the detail of each Item.
 
     struct Item {
         uint256 id;
@@ -90,16 +94,22 @@ This contract is for items in T2 World.
         uint256 versionCount;
     }
 
+The Item Voting Info is use to record 每个item的voting总数
+
     struct ItemVotingInfo {
         uint256 id;
         uint256 votingCount;
         uint256 votingWeight;
     }
 
+ItemStakeInfo 用来记录每个Item的stake总数
+
     struct ItemStakeInfo {
         uint256 id;
         uint256 stakeWeight;
     }
+
+ReceiveInfo 用来记录每个stakeHolder总共收到的token数量和可以收到但没认领的token数量。
 
     struct ReceiveInfo {
         address stakeHolder;
@@ -107,14 +117,17 @@ This contract is for items in T2 World.
         uint256 shouldReceiveToken;
     }
     
-    using Counters for Counters.Counter;
-    
+_items array 用来记录所有的Item, _itemCount是item的总数.
+
     Item[] _items;
     uint256 _itemCount = 0;
     // mapping(uint256 => Item) _items;
 
+use Counter to make new item ID.
+
     // TODO: should be private
     // uint256 _itemId;
+    using Counters for Counters.Counter;
     Counters.Counter _itemIds;
 
 ### T2World Contract
