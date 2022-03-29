@@ -20,7 +20,7 @@ This contract is for governance token. It's a ERC20 token.
 ### Passport Contract
 This contract is for passport token. It's a ERC721 token.
 
-PassportDetail struct is use for record the detail of passport.
+PassportDetail struct is use to record the detail of passport.
 
     struct PassportDetail {
         address owner;
@@ -48,6 +48,8 @@ use uitls Counter to make new passport token id.
 ### Territory Contract
 This contract is for territories in T2 World.
 
+PassportDetail struct is use to record the detail of passport.
+
     struct Territory {
         string name;
         // TODO uint256 => uint16, maybe less gas
@@ -55,11 +57,15 @@ This contract is for territories in T2 World.
         address creator;
     }
 
+_territories array is use to record all the territories.
+
     // TODO: id => uint256?
-    uint256 _territoryId;
     // mapping(uint => Territory) _territories;
     Territory[] _territories;
 
+_territoryId is use to make new territory ID.
+
+    uint256 _territoryId;
     // address _owner;
 
 ### Item Contract
