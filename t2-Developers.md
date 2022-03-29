@@ -32,11 +32,13 @@ PassportDetail struct is use for record the detail of passport.
     }
 
 _passports mapping record the detail of passport by id.
+
     // passport id => passport detail
     mapping(uint256 => PassportDetail) _passports;
     uint256 _passportCount;
 
 use uitls Counter to make new passport token id.
+
     using Counters for Counters.Counter;
     // TODO: should be private
     // uint256 _tokenId;
