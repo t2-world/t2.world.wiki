@@ -31,35 +31,9 @@ This contract is for passport token. It's a ERC721 token.
 
 这个是用来发布Passport Token的合约，这是个NFT合约，使用的是ERC721协议。
 
-### data
-**PassportDetail** 
-PassportDetail struct is use to record the detail of passport.
 
-结构体PassportDetail用来记录passport详情。
 
-    struct PassportDetail {
-        address owner;
-        string title;
-        string detail; 
-        // or fixed/unfixed
-        uint reputation; 
-        bool isActive;
-    }
-
-_passports mapping record the detail of passport by id.
-
-    // passport id => passport detail
-    mapping(uint256 => PassportDetail) _passports;
-    uint256 _passportCount;
-
-use uitls Counter to make new passport token id.
-
-    using Counters for Counters.Counter;
-    // TODO: should be private
-    // uint256 _tokenId;
-    Counters.Counter _tokenIds;
-
-#### createPassport
+### createPassport
 
 **function head**
 
@@ -75,7 +49,7 @@ use uitls Counter to make new passport token id.
 
 the function receives the details of a new passport and create it.
 
-#### getPassports
+### getPassports
 
  **function head**
 
@@ -91,25 +65,7 @@ the function receives the details of a new passport and create it.
 ## Territory Contract
 This contract is for territories in T2 World.
 
-Territory struct is use to record the detail of territory.
 
-    struct Territory {
-        string name;
-        // TODO uint256 => uint16, maybe less gas
-        uint256 id;
-        address creator;
-    }
-
-_territories array is use to record all the territories.
-
-    // TODO: id => uint256?
-    // mapping(uint => Territory) _territories;
-    Territory[] _territories;
-
-_territoryId is use to make new territory ID.
-
-    uint256 _territoryId;
-    // address _owner;
 
 
 
@@ -203,6 +159,35 @@ The three smart contracts for tokens. These is use to record the address of the 
 ### Governance Contract
 ### Passport Contract
 
+### data
+**PassportDetail** 
+PassportDetail struct is use to record the detail of passport.
+
+结构体PassportDetail用来记录passport详情。
+
+    struct PassportDetail {
+        address owner;
+        string title;
+        string detail; 
+        // or fixed/unfixed
+        uint reputation; 
+        bool isActive;
+    }
+
+_passports mapping record the detail of passport by id.
+
+    // passport id => passport detail
+    mapping(uint256 => PassportDetail) _passports;
+    uint256 _passportCount;
+
+use uitls Counter to make new passport token id.
+
+    using Counters for Counters.Counter;
+    // TODO: should be private
+    // uint256 _tokenId;
+    Counters.Counter _tokenIds;
+
+
     interface IPassportContract {
         // create new passport
         function createPassport(address sender, string memory title, string memory detail, uint reputation) external;
@@ -212,6 +197,27 @@ The three smart contracts for tokens. These is use to record the address of the 
     }
 
 ### Territory Contract
+
+Territory struct is use to record the detail of territory.
+
+    struct Territory {
+        string name;
+        // TODO uint256 => uint16, maybe less gas
+        uint256 id;
+        address creator;
+    }
+
+_territories array is use to record all the territories.
+
+    // TODO: id => uint256?
+    // mapping(uint => Territory) _territories;
+    Territory[] _territories;
+
+_territoryId is use to make new territory ID.
+
+    uint256 _territoryId;
+    // address _owner;
+
 
     interface ITerritoryContract {
 
