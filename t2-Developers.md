@@ -29,6 +29,8 @@ This contract is for passport token. It's a ERC721 token.
         bool isActive;
     }
 
+PassportDetail struct is use for record the detail of passport.
+
     using Counters for Counters.Counter;
    
     mapping(uint256 => PassportDetail) _passports;
