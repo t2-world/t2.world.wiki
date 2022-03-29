@@ -69,7 +69,7 @@ This contract is for territories in T2 World.
 
 **function head**
 
-    function createTerritory(address sender, string memory name) external returns(bool);
+    function createTerritory(address sender, string memory name) public returns(bool);
 
 * prarameters
     * sender
@@ -83,7 +83,7 @@ This contract is for territories in T2 World.
 
 **function head**
         
-    function hasTerrtory(uint id) external returns(bool); 
+    function hasTerrtory(uint id) view public returns(bool); 
 
 * parameters
     * id
@@ -99,7 +99,7 @@ This contract is for territories in T2 World.
 
 **function head**
     
-    function getTerritory(uint id) external returns(Territory memory);
+    function getTerritory(uint id) view public returns(Territory memory);
 
 * parameters
     * id
@@ -115,7 +115,7 @@ This contract is for territories in T2 World.
 
 **function head**
 
-    function getTerritoryList() external returns(Territory[] memory);
+    function getTerritoryList() view public returns(Territory[] memory);
 
 * returns
     * list of all the territories
@@ -162,7 +162,8 @@ This contract is for items in T2 World.
 ### getItem
 
 **function head**
-   function getItem(uint256 id) external returns(Item memory);
+
+   function getItem(uint256 id) view public returns(Item memory);
 
 * parameters
     * id
@@ -178,7 +179,7 @@ This contract is for items in T2 World.
 
 **function head**
 
-    function getItemList() external returns(Item[] memory);
+    function getItemList() view public returns(Item[] memory);
 
 * returns
     * list of items
@@ -191,7 +192,7 @@ This contract is for items in T2 World.
 
 **function head**
 
-    function getItemListByTerritory(uint territory) external returns(Item[] memory);
+    function getItemListByTerritory(uint territory) view public returns(Item[] memory);
 
 * parameters 
     * territory
@@ -268,10 +269,6 @@ This contract is for items in T2 World.
 **description**
 
 // calculate the tokens than all stakeholders should get.
-        
-**description
-
-// get the stake informations of all the items.
 
 ### getReceiveInfo
 
@@ -282,7 +279,7 @@ This contract is for items in T2 World.
 * returns
     * list of ReceiveInfo
 
-**description
+**description**
 
 // get the receive informations of all the stakeholder.
         
@@ -295,7 +292,7 @@ This contract is for items in T2 World.
 * parameters
     * sender
 
-**description
+**description**
 
 // withdraw the token to the sender(user)
         
