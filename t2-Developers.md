@@ -133,6 +133,8 @@ use Counter to make new item ID.
 ### T2World Contract
 This contract is for the public apis in T2 World.
 
+The three smart contracts for tokens. These is use to record the address of the smart contracts.
+
     TXTContract _TXTContract;
     GovernanceContract _governanceContract;
     PassportContract _passportContract;
@@ -157,9 +159,9 @@ This contract is for the public apis in T2 World.
 ### Passport Contract
 
     interface IPassportContract {
-
+        // create new passport
         function createPassport(address sender, string memory title, string memory detail, uint reputation) external;
-
+        // get a list of all the passports.
         function getPassports() external returns(PassportDetail[] memory);
 
     }
@@ -171,20 +173,23 @@ This contract is for the public apis in T2 World.
         event callEventInTerritory(address sender, address origin, address from);
 
         // function createTerritory(string memory name) payable external returns(bool);
-
+        // create a new territory
         function createTerritory(address sender, string memory name) external returns(bool);
-
+        
+        // return if there has a territory with this given id.
         function hasTerrtory(uint id) external returns(bool); 
 
+        // get territory with the given id.
         function getTerritory(uint id) external returns(Territory memory);
 
+        // get a list of all the territories.
         function getTerritoryList() external returns(Territory[] memory);
     }
 
 ### Item Contract
 
     interface IItemContract {
-
+        // events 
         event VotingItem(address sender, uint256 itemId, uint256 votingToken);
 
         event StakeItem(address sender, uint256 itemId, uint256 stakeToken);
@@ -193,61 +198,82 @@ This contract is for the public apis in T2 World.
 
         event WithDraw(address sender);
 
+        // create a new item.
         function createItem(uint256 territory, string memory title, address author, string memory hh) external;
 
+        // update a item by the given id.
         function updateItem(uint256 id, string memory title, string memory hh) external;
 
+        // get a item by the given id.
         function getItem(uint256 id) external returns(Item memory);
 
+        // get a list of all the items.
         function getItemList() external returns(Item[] memory);
 
+        // get a list of items by the given territory id.
         function getItemListByTerritory(uint territory) external returns(Item[] memory);
+        
         // voting
+        // set the voting gate
         // TODO: change public to private
         function _setVotingGate(uint256 votingGate) external; 
-
+        // get the voting gate
         // TODO: change public to private
         function _getVotingGate() external returns(uint256);
 
+        // set the voting weight
         // TODO: change public to private
         function _setVotingWeight(uint256 votingWeight) external;
-
+        // get the voting weight
         // TODO: change public to private
         function _getVotingWeight() external returns(uint256);
 
+        // voting tokens to a certain item.
         function votingItem(address sender, uint256 itemId, uint256 votingToken) external;
 
+        // get the voting informations of all the items.
         function getVotingInfo() external returns(ItemVotingInfo[] memory) ;
 
+        // stake tokens to a certain item.
         function stakeItem(address sender, uint256 itemId, uint256 stakeToken) external;
 
+        // get the stake informations of all the items.
         function getStakeInfo() external returns(ItemStakeInfo[] memory);
 
+        // calculate the tokens than all stakeholders should get.
         function prepareReceiveTokens() external;
 
+        // get the receive informations of all the stakeholder.
         function getReceiveInfo() external returns(ReceiveInfo[] memory);
 
+        // withdraw the token to the sender(user)
         function withDraw(address sender) external;
     }
 
 ### T2World Contract
+
+t2 world的合约整合平台，
 
     interface IT2World {
     
         event callEventInT2World(address sender, address origin, address from);
 
         // Territory
+        
+        // create a new territory
         // function createTerritory(string memory name) payable external;
         function createTerritory(string memory name) external;
-
         // function createTerritoryBySender(string memory name) external;
 
+        // get a list of all the territories
         function getTerritories() external returns(Territory[] memory);
 
         // Item
+        // create a new item
         // function createItem(uint territory, string memory title, address author, string memory hash) external;
         function createItem(uint territory, string memory title, string memory hash) external;
 
+        // update a item by the given id
         function updateItem(uint id, string memory title, string memory hash) external;
 
         function getItems() external returns(Item[] memory);
