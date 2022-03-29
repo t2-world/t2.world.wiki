@@ -65,8 +65,63 @@ the function receives the details of a new passport and create it.
 ## Territory Contract
 This contract is for territories in T2 World.
 
+### createTerritory
 
+**function head**
 
+    function createTerritory(address sender, string memory name) external returns(bool);
+
+* prarameters
+    * sender
+    * name
+
+**description
+
+// create a new territory
+
+### hasTerrtory
+
+**function head**
+        
+    function hasTerrtory(uint id) external returns(bool); 
+
+* parameters
+    * id
+
+* returns
+    * bool
+
+**decription**
+  
+// return if there has a territory with this given id.
+
+### getTerritory
+
+**function head**
+    
+    function getTerritory(uint id) external returns(Territory memory);
+
+*parameters
+    *id
+
+*returns
+    * Territory
+
+**description
+
+// get territory with the given id.
+
+### getTerritoryList
+
+**function head
+    function getTerritoryList() external returns(Territory[] memory);
+
+*returns
+    *list of all the territories
+
+**description**
+
+// get a list of all the territories.
 
 
 ## Item Contract
