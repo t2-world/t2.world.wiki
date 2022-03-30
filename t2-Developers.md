@@ -78,7 +78,8 @@ This contract is for territories in T2 World.
 
 **description**
 
-// create a new territory
+create a new territory
+
 该方法创建一个所有者为sender的新territory。
 
 ### hasTerrtory
@@ -95,7 +96,8 @@ This contract is for territories in T2 World.
 
 **decription**
   
-// return if there has a territory with this given id.
+return if there has a territory with this given id
+
 该函数判断是否已经存在该id的territory
 
 ### getTerritory
@@ -112,7 +114,8 @@ This contract is for territories in T2 World.
 
 **description**
 
-// get territory with the given id.
+get territory with the given id.
+
 该方法返回id对应的territory的详细信息
 
 ### getTerritoryList
@@ -126,7 +129,8 @@ This contract is for territories in T2 World.
 
 **description**
 
-// get a list of all the territories.
+get a list of all the territories.
+
 该方法返回一个包含说有territory的列表。
 
 ## Item Contract
@@ -146,7 +150,8 @@ This contract is for items in T2 World.
 
 **description**
 
-// create a new item.
+create a new item.
+
 该方法创建一个作者为author的新item。
 
 ### updateItem
@@ -162,7 +167,8 @@ This contract is for items in T2 World.
 
 **description**
 
-// update a new item.
+update a new item.
+
 这个方法更新已有的item的title和内容。保存不同版本的内容hash值。
 
 ### getItem
@@ -179,7 +185,8 @@ This contract is for items in T2 World.
 
 **description**
 
-// get a item by the given id.
+get a item by the given id.
+
 该方法返回id对应的item的详细信息
  
 ### getItemList
@@ -193,7 +200,8 @@ This contract is for items in T2 World.
 
 **description**
 
-// get a list of all the items.
+get a list of all the items.
+
 该方法返回一个包含所有item的列表
 
 ### getItemListByTerritory
@@ -210,7 +218,8 @@ This contract is for items in T2 World.
 
 **description**
 
-// get a list of items by the given territory id.
+get a list of items by the given territory id.
+
 该方法返回一个包含给定territory下的所有item的列表
         
 ### votingItem
@@ -226,7 +235,8 @@ This contract is for items in T2 World.
 
 **description**
 
-// voting tokens to a certain item.
+voting tokens to a certain item.
+
 该方法对给定的item进行投票，并指定投票数
  
 ### getVotingInfo
@@ -240,7 +250,8 @@ This contract is for items in T2 World.
 
 **description**
 
-// get the voting informations of all the items.
+get the voting informations of all the items.
+
 该方法返回一个包含所有item投票信息的列表
 
 ### stakeItem
@@ -256,7 +267,8 @@ This contract is for items in T2 World.
 
 **description**
 
-// stake tokens to a certain item.
+stake tokens to a certain item.
+
 该方法对给定的item进行投资，并指定投资token数目
 
 ### getStakeInfo
@@ -270,7 +282,8 @@ This contract is for items in T2 World.
 
 **description**
 
-// get the stake informations of all the items.
+get the stake informations of all the items.
+
 该方法返回一个包含所有item投资信息的列表
 
 ### prepareReceiveTokens
@@ -281,7 +294,8 @@ This contract is for items in T2 World.
 
 **description**
 
-// calculate the tokens than all stakeholders should get.
+calculate the tokens than all stakeholders should get.
+
 该方法对所有投资者应获取到的利息进行计算，但未提取给投资者
 
 ### getReceiveInfo
@@ -295,7 +309,8 @@ This contract is for items in T2 World.
 
 **description**
 
-// get the receive informations of all the stakeholder.
+get the receive informations of all the stakeholder.
+
 该方法返回一个包含所有投资者利息信息的列表
         
 ### withDraw
@@ -309,7 +324,8 @@ This contract is for items in T2 World.
 
 **description**
 
-// withdraw the token to the sender(user)
+withdraw the token to the sender(user)
+
 该方法给调用的用户提取可以提取但还未提取的利息
         
 
