@@ -11,23 +11,23 @@ Welcome to the API docs for T2 World. We aim to highlight all the endpoints whic
 
 # t2 Smart Contracts
 ## Introduction
-There are six contracts for T2 World. They are TXT Contract, Passport Contract, Governance Contract, Territory Contract, Item Contract and T2 World Contract. The first three contract were deployed for the tokens(TXT, Passport, Governanace) in T2 World.
+There are six contracts for T2 World. They are TXT Contract, Passport Contract, Governance Contract, Territory Contract, Item Contract and T2 World Contract. The first three contract were deployed for the tokens(TXT, Passport, Governanace) in T2 World. The Territory Contract is used to record  the details of the territories in T2 World. the Item Contract is used to record the details of the items in T2 World and the main business logic. The T2 World contract is a platform for managing other contracts.
 
 我们总共为T2 World部署了六个合约，分别是TXT Contract、Passport Contract、Governance Contract、Territory Contract、Item Contract、T2 World Contract。
 前三个合约是为了部署T2 World中的tokens：TXT、Passport、Governance Token。Territory Contract和Item Contract是分别用来记录Territory和Item详细信息以及业务逻辑的合约。T2 World是用来集中调用管理其它合约的总合约。
 
 ## TXT Contract
-This contract is for TXT token. It's a ERC20 token.
+This contract is for the TXT token. It's a token of ERC20 protocol.
 
 这个是用来发布TXT Token的合约，采用的是ERC20协议。
 
 ## Governance Contract
-This contract is for governance token. It's a ERC20 token.
+This contract is for governance token. It's a token of ERC20 protocol
 
 这个是用来发布Governance Token的合约，采用的是ERC20协议。
 
 ## Passport Contract
-This contract is for passport token. It's a ERC721 token.
+This contract is for passport token. It's a token of ERC721 protocol.
 
 这个是用来发布Passport Token的合约，这是个NFT合约，采用的是ERC721协议。
 
@@ -40,14 +40,15 @@ This contract is for passport token. It's a ERC721 token.
     function createPassport(address sender, string memory title, string memory detail, uint reputation) public;
 
 * parameters
-    * sender 创建新passport的用户的合约地址
-    * title 新passport的标题
-    * detail 新passport的详情
+    * sender the address of the creator 创建新passport的用户的合约地址
+    * title the title of the new passport 新passport的标题
+    * detail the detail of the new passport 新passport的详情
     * reputation the reputation of the new passport
 
 **description**
 
-the function receives the details of a new passport and create it.
+this method add a new passport with the given parameters.
+
 创建一个新的passport，
 
 ### getPassports
