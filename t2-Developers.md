@@ -40,10 +40,10 @@ This contract is for passport token. It's a token of ERC721 protocol.
     function createPassport(address sender, string memory title, string memory detail, uint reputation) public;
 
 * parameters
-    * sender the address of the creator 创建新passport的用户的合约地址
-    * title the title of the new passport 新passport的标题
-    * detail the detail of the new passport 新passport的详情
-    * reputation the reputation of the new passport
+    * sender: wallet address of the creator 
+    * title: title of the new passport 
+    * detail: detail of the new passport 
+    * reputation: reputation of the new passport
 
 **description**
 
@@ -58,9 +58,11 @@ this method add a new passport with the given parameters.
     function getPassports() view public returns(PassportDetail[] memory);
 
 * returns
-    * a list of all the passports.
+    * a list of all passports.
 
 **description**
+
+this method returns a list of all passports.
 
 该方法返回一个所有的passport组成的列表。
 
@@ -74,12 +76,12 @@ This contract is for territories in T2 World.
     function createTerritory(address sender, string memory name) public returns(bool);
 
 * prarameters
-    * sender 创建者钱包地址
-    * name 新territory名称
+    * sender: wallet address of the creator 
+    * name: name of the new territory
 
 **description**
 
-create a new territory
+this method add a new territory with the given parameters.
 
 该方法创建一个所有者为sender的新territory。
 
@@ -90,14 +92,14 @@ create a new territory
     function hasTerrtory(uint id) view public returns(bool); 
 
 * parameters
-    * id the of territory
+    * id: ID of a certain territory
 
 * returns
-    * bool 是否有该id的territory
+    * a bool value(true or false)
 
 **decription**
-  
-return if there has a territory with this given id
+ 
+this method returns a bool value whether there is a territory of the given ID.
 
 该函数判断是否已经存在该id的territory
 
@@ -108,14 +110,14 @@ return if there has a territory with this given id
     function getTerritory(uint id) view public returns(Territory memory);
 
 * parameters
-    * id the id of territory 
+    * id: ID of a certain territory 
 
 * returns
-    * Territory territory的具体信息
-
+    * details of a territory
+ 
 **description**
 
-get territory with the given id.
+this method returns the details of a territory of the given ID.
 
 该方法返回id对应的territory的详细信息
 
@@ -126,11 +128,11 @@ get territory with the given id.
     function getTerritoryList() view public returns(Territory[] memory);
 
 * returns
-    * list of all the territories
+    * list of all territories
 
 **description**
 
-get a list of all the territories.
+this method returns a list of all territories.
 
 该方法返回一个包含说有territory的列表。
 
@@ -144,14 +146,14 @@ This contract is for items in T2 World.
      function createItem(uint256 territory, string memory title, address author, string memory hh) public;
 
 * parameters
-    * territory id of territory
-    * title 新item的title
-    * author 新item的作者(creator)
-    * hh 新item的内容hash值
+    * territory: ID of a certain territory
+    * title: title of the new item
+    * author: wallet address of the creator
+    * hh: hash key of the new content
 
 **description**
 
-create a new item.
+this method add a new item with the given parameters.
 
 该方法创建一个作者为author的新item。
 
@@ -162,13 +164,13 @@ create a new item.
     function updateItem(uint256 id, string memory title, string memory hh) public;
 
 * parameters
-    * id the id of a certain item
-    * title new title of the item
-    * hh item更新后的内容的hash值
+    * id: ID of a certain item
+    * title: new title of the item
+    * hh: new content hash key of the item 
 
 **description**
 
-update a new item.
+this method update the title and content hash key of the item with the given ID.
 
 这个方法更新已有的item的title和内容。保存不同版本的内容hash值。
 
@@ -179,14 +181,14 @@ update a new item.
    function getItem(uint256 id) view public returns(Item memory);
 
 * parameters
-    * id the id of a certain item
+    * id: ID of a certain item
 
 * returns
-    * Item item详细信息
+    * details of the item
 
 **description**
 
-get a item by the given id.
+this method returns details of a certain item with the given ID.
 
 该方法返回id对应的item的详细信息
  
@@ -197,11 +199,11 @@ get a item by the given id.
     function getItemList() view public returns(Item[] memory);
 
 * returns
-    * list of items 一个包含所有item的列表
+    * list of all items
 
 **description**
 
-get a list of all the items.
+this method returns a list of all items.
 
 该方法返回一个包含所有item的列表
 
@@ -212,14 +214,14 @@ get a list of all the items.
     function getItemListByTerritory(uint territory) view public returns(Item[] memory);
 
 * parameters 
-    * territory the id of a certain territory
+    * territory: ID of a certain territory
 
 * returns
-    * list of items by territory 一个包含该territory下所有item的列表
+    * list containing all items under the territory
 
 **description**
 
-get a list of items by the given territory id.
+this method returns a list of all items under the given territory.
 
 该方法返回一个包含给定territory下的所有item的列表
         
@@ -230,14 +232,13 @@ get a list of items by the given territory id.
     function votingItem(address sender, uint256 itemId, uint256 votingToken) public;
 
 * parameters
-    * sender 进行投票的用户钱包地址
-    * itemId 投票的item id
-    * votingToken 投给指定item的token数
+    * sender: wallet address of the user 进行投票的用户钱包地址
+    * itemId: ID of a certain item 投票的item id
+    * votingToken token number of votes 投给指定item的token数
 
 **description**
 
-voting tokens to a certain item.
-
+this method votes on a given item according to the specified number of votes.
 该方法对给定的item进行投票，并指定投票数
  
 ### getVotingInfo
@@ -247,11 +248,11 @@ voting tokens to a certain item.
     function getVotingInfo() view public returns(ItemVotingInfo[] memory) ;
 
 * returns
-    * list of ItemVotingInfo 一个包含所有item投票信息的列表
+    * a list containing all item voting information 
 
 **description**
 
-get the voting informations of all the items.
+this method returns a list containing all item voting information.
 
 该方法返回一个包含所有item投票信息的列表
 
@@ -262,13 +263,13 @@ get the voting informations of all the items.
     function stakeItem(address sender, uint256 itemId, uint256 stakeToken) public;
 
 * parameters
-    * sender 进行item投资的用户钱包地址
-    * itemId 进行投资的item id
-    * stakeToken 投资的token数
+    * sender: wallet address of the user
+    * itemId: ID of a certain item 进行投资的item id
+    * stakeToken: token number of the stake 投资的token数
 
 **description**
 
-stake tokens to a certain item.
+this method stake to a item with the given ID.
 
 该方法对给定的item进行投资，并指定投资token数目
 
@@ -279,11 +280,11 @@ stake tokens to a certain item.
     function getStakeInfo() view public returns(ItemStakeInfo[] memory);
 
 * returns
-    * list of ItemStakeInfo 一个包含所有item投资信息的列表
+    * a list containing all item stake information 一个包含所有item投资信息的列表
 
 **description**
 
-get the stake informations of all the items.
+this method return a list containing all item stake information.
 
 该方法返回一个包含所有item投资信息的列表
 
@@ -295,7 +296,7 @@ get the stake informations of all the items.
 
 **description**
 
-calculate the tokens than all stakeholders should get.
+this method calculate the tokens that every stakeholders should get.
 
 该方法对所有投资者应获取到的利息进行计算，但未提取给投资者
 
@@ -321,11 +322,11 @@ get the receive informations of all the stakeholder.
     function withdraw(address sender) public;
 
 * parameters
-    * sender 用户钱包地址
+    * sender: wallet address of a user
 
 **description**
 
-withdraw the token to the sender(user)
+this method withdraw the token to the sender(user).
 
 该方法给调用的用户提取可以提取但还未提取的利息
         
