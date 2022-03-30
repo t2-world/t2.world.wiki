@@ -11,7 +11,7 @@ Welcome to the API docs for T2 World. We aim to highlight all the endpoints whic
 
 # t2 Smart Contracts
 ## Introduction
-There are six contracts for T2 World.
+There are six contracts for T2 World. They are TXT Contract, Passport Contract, Governance Contract, Territory Contract, Item Contract and T2 World Contract. The first three contract were deployed for the tokens(TXT, Passport, Governanace) in T2 World.
 
 我们总共为T2 World部署了六个合约，分别是TXT Contract、Passport Contract、Governance Contract、Territory Contract、Item Contract、T2 World Contract。
 前三个合约是为了部署T2 World中的tokens：TXT、Passport、Governance Token。Territory Contract和Item Contract是分别用来记录Territory和Item详细信息以及业务逻辑的合约。T2 World是用来集中调用管理其它合约的总合约。
@@ -313,11 +313,11 @@ get the receive informations of all the stakeholder.
 
 该方法返回一个包含所有投资者利息信息的列表
         
-### withDraw
+### withdraw
 
 **function head**
 
-    function withDraw(address sender) public;
+    function withdraw(address sender) public;
 
 * parameters
     * sender 用户钱包地址
