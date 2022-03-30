@@ -14,22 +14,22 @@ Welcome to the API docs for T2 World. We aim to highlight all the endpoints whic
 There are six contracts for T2 World.
 
 我们总共为T2 World部署了六个合约，分别是TXT Contract、Passport Contract、Governance Contract、Territory Contract、Item Contract、T2 World Contract。
-前三个合约是为了T2 World中的tokens，Territory Contract和Item Contract是分别用来记录Territory和Item详细信息的合约。T2 World是用来集中调用管理其它合约的总合约。
+前三个合约是为了部署T2 World中的tokens：TXT、Passport、Governance Token。Territory Contract和Item Contract是分别用来记录Territory和Item详细信息以及业务逻辑的合约。T2 World是用来集中调用管理其它合约的总合约。
 
 ## TXT Contract
 This contract is for TXT token. It's a ERC20 token.
 
-这个是用来发布TXT Token的合约，使用的是ERC20协议。
+这个是用来发布TXT Token的合约，采用的是ERC20协议。
 
 ## Governance Contract
 This contract is for governance token. It's a ERC20 token.
 
-这个是用来发布Governance Token的合约，使用的是ERC20协议。
+这个是用来发布Governance Token的合约，采用的是ERC20协议。
 
 ## Passport Contract
 This contract is for passport token. It's a ERC721 token.
 
-这个是用来发布Passport Token的合约，这是个NFT合约，使用的是ERC721协议。
+这个是用来发布Passport Token的合约，这是个NFT合约，采用的是ERC721协议。
 
 
 
@@ -40,14 +40,15 @@ This contract is for passport token. It's a ERC721 token.
     function createPassport(address sender, string memory title, string memory detail, uint reputation) public;
 
 * parameters
-    * sender 创建passport的用户的合约地址
-    * title 新的passport的标题
-    * detail 新的passport的详情
+    * sender 创建新passport的用户的合约地址
+    * title 新passport的标题
+    * detail 新passport的详情
     * reputation the reputation of the new passport
 
 **description**
 
 the function receives the details of a new passport and create it.
+创建一个新的passport，
 
 ### getPassports
 
@@ -60,7 +61,7 @@ the function receives the details of a new passport and create it.
 
 **description**
 
-返回所有的passport组成的列表。
+该方法返回一个所有的passport组成的列表。
 
 ## Territory Contract
 This contract is for territories in T2 World.
@@ -72,12 +73,13 @@ This contract is for territories in T2 World.
     function createTerritory(address sender, string memory name) public returns(bool);
 
 * prarameters
-    * sender
-    * name
+    * sender 创建者钱包地址
+    * name 新territory名称
 
 **description**
 
 // create a new territory
+该方法创建一个所有者为sender的新territory。
 
 ### hasTerrtory
 
@@ -86,14 +88,15 @@ This contract is for territories in T2 World.
     function hasTerrtory(uint id) view public returns(bool); 
 
 * parameters
-    * id
+    * id the of territory
 
 * returns
-    * bool
+    * bool 是否有该id的territory
 
 **decription**
   
 // return if there has a territory with this given id.
+该函数判断是否已经存在该id的territory
 
 ### getTerritory
 
@@ -102,14 +105,15 @@ This contract is for territories in T2 World.
     function getTerritory(uint id) view public returns(Territory memory);
 
 * parameters
-    * id
+    * id the id of territory 
 
 * returns
-    * Territory
+    * Territory territory的具体信息
 
 **description**
 
 // get territory with the given id.
+该方法返回id对应的territory的详细信息
 
 ### getTerritoryList
 
@@ -123,7 +127,7 @@ This contract is for territories in T2 World.
 **description**
 
 // get a list of all the territories.
-
+该方法返回一个包含说有territory的列表。
 
 ## Item Contract
 This contract is for items in T2 World.
@@ -135,14 +139,15 @@ This contract is for items in T2 World.
      function createItem(uint256 territory, string memory title, address author, string memory hh) public;
 
 * parameters
-    * territory
-    * title
-    * author
-    * hh
+    * territory id of territory
+    * title 新item的title
+    * author 新item的作者(creator)
+    * hh 新item的内容hash值
 
 **description**
 
 // create a new item.
+该方法创建一个作者为author的新item。
 
 ### updateItem
 
@@ -151,13 +156,14 @@ This contract is for items in T2 World.
     function updateItem(uint256 id, string memory title, string memory hh) public;
 
 * parameters
-    * id
-    * title
-    * hh
+    * id the id of a certain item
+    * title new title of the item
+    * hh item更新后的内容的hash值
 
 **description**
 
-// create a new item.
+// update a new item.
+这个方法更新已有的item的title和内容。保存不同版本的内容hash值。
 
 ### getItem
 
@@ -166,14 +172,15 @@ This contract is for items in T2 World.
    function getItem(uint256 id) view public returns(Item memory);
 
 * parameters
-    * id
+    * id the id of a certain item
 
 * returns
-    * Item
+    * Item item详细信息
 
 **description**
 
 // get a item by the given id.
+该方法返回id对应的item的详细信息
  
 ### getItemList
 
@@ -182,11 +189,12 @@ This contract is for items in T2 World.
     function getItemList() view public returns(Item[] memory);
 
 * returns
-    * list of items
+    * list of items 一个包含所有item的列表
 
 **description**
 
 // get a list of all the items.
+该方法返回一个包含所有item的列表
 
 ### getItemListByTerritory
 
@@ -195,29 +203,31 @@ This contract is for items in T2 World.
     function getItemListByTerritory(uint territory) view public returns(Item[] memory);
 
 * parameters 
-    * territory
+    * territory the id of a certain territory
 
 * returns
-    * list of items by territory
+    * list of items by territory 一个包含该territory下所有item的列表
 
 **description**
 
 // get a list of items by the given territory id.
+该方法返回一个包含给定territory下的所有item的列表
         
-### voting
+### votingItem
        
 **function head**
 
     function votingItem(address sender, uint256 itemId, uint256 votingToken) public;
 
 * parameters
-    * sender
-    * itemId
-    * votingToken
+    * sender 进行投票的用户钱包地址
+    * itemId 投票的item id
+    * votingToken 投给指定item的token数
 
 **description**
 
 // voting tokens to a certain item.
+该方法对给定的item进行投票，并指定投票数
  
 ### getVotingInfo
 
@@ -226,11 +236,12 @@ This contract is for items in T2 World.
     function getVotingInfo() view public returns(ItemVotingInfo[] memory) ;
 
 * returns
-    * list of ItemVotingInfo
+    * list of ItemVotingInfo 一个包含所有item投票信息的列表
 
 **description**
 
 // get the voting informations of all the items.
+该方法返回一个包含所有item投票信息的列表
 
 ### stakeItem
 
@@ -239,13 +250,14 @@ This contract is for items in T2 World.
     function stakeItem(address sender, uint256 itemId, uint256 stakeToken) public;
 
 * parameters
-    * sender
-    * itemId
-    * stakeToken
+    * sender 进行item投资的用户钱包地址
+    * itemId 进行投资的item id
+    * stakeToken 投资的token数
 
 **description**
 
 // stake tokens to a certain item.
+该方法对给定的item进行投资，并指定投资token数目
 
 ### getStakeInfo
 
@@ -254,11 +266,12 @@ This contract is for items in T2 World.
     function getStakeInfo() view public returns(ItemStakeInfo[] memory);
 
 * returns
-    * list of ItemStakeInfo
+    * list of ItemStakeInfo 一个包含所有item投资信息的列表
 
 **description**
 
 // get the stake informations of all the items.
+该方法返回一个包含所有item投资信息的列表
 
 ### prepareReceiveTokens
 
@@ -269,6 +282,7 @@ This contract is for items in T2 World.
 **description**
 
 // calculate the tokens than all stakeholders should get.
+该方法对所有投资者应获取到的利息进行计算，但未提取给投资者
 
 ### getReceiveInfo
 
@@ -277,11 +291,12 @@ This contract is for items in T2 World.
     function getReceiveInfo() view public returns(ReceiveInfo[] memory);
 
 * returns
-    * list of ReceiveInfo
+    * list of ReceiveInfo 一个包含所有投资者获取利息信息的列表
 
 **description**
 
 // get the receive informations of all the stakeholder.
+该方法返回一个包含所有投资者利息信息的列表
         
 ### withDraw
 
@@ -290,11 +305,12 @@ This contract is for items in T2 World.
     function withDraw(address sender) public;
 
 * parameters
-    * sender
+    * sender 用户钱包地址
 
 **description**
 
 // withdraw the token to the sender(user)
+该方法给调用的用户提取可以提取但还未提取的利息
         
 
  // set the voting gate
