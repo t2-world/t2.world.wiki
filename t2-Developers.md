@@ -313,7 +313,7 @@ This contract is for items in T2 World.
 该方法给调用的用户提取可以提取但还未提取的利息
         
 
- // set the voting gate
+        // set the voting gate
         // TODO: change public to private
         function _setVotingGate(uint256 votingGate) external; 
         // get the voting gate
