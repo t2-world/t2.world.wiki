@@ -14,12 +14,31 @@ The sets of API requires user token in header, representing any call that needs 
 ## Core Flow
 ### Public APIs
 You call the following APIs without proceeding login call
-
+### World
 #### GET ​/v1​/world​/stats
 #### GET /v1​/world​/stats-events
 #### PUT ​/v1​/world​/subscribe
 #### GET ​/v1​/world​/subscribers
 #### GET ​/v1​/world​/users
+### Content
+#### GET ​/v1​/contents​/{contentId}
+#### GET ​/v1​/contents​/{contentId}​/pages
+#### GET ​/v1​/contents​/{contentId}​/pages​/{pageId}​/events
+### Items
+#### GET ​/v1​/items​/search
+#### GET ​/v1​/items​/{itemId}
+#### GET ​/v1​/items​/{itemId}​/versions
+### User
+#### GET ​/v1​/users​/{userId}
+#### GET ​/v1​/users​/{userId}​/stats-events
+#### GET ​/v1​/users​/{userId}​/events
+#### GET ​/v1​/users​/{userId}​/items​/{itemId}​/contents​/{contentId}​/pages​/{pageId}​/stats
+### Territories
+#### GET ​/v1​/territories​/search
+#### GET ​/v1​/territories​/{territoryId}
+#### GET ​/v1​/territories​/{territoryId}​/spaces
+#### GET ​/v1​/territories​/{territoryId}​/spaces​/{spaceId}
+#### GET ​/v1​/territories​/{territoryId}​/citizens​/search
 
 ### Authenticated APIs
 ### Login As First Call
@@ -37,10 +56,6 @@ Authorization: JWT <token retrieved from login call>
 #### GET ​/v1​/users​/my-footsteps
 #### GET ​/v1​/users​/my-items
 #### GET ​/v1​/users​/my-webpaper
-#### GET ​/v1​/users​/{userId}
-#### GET ​/v1​/users​/{userId}​/stats-events
-#### GET ​/v1​/users​/{userId}​/events
-#### GET ​/v1​/users​/{userId}​/items​/{itemId}​/contents​/{contentId}​/pages​/{pageId}​/stats
 #### PUT ​/v1​/users​/{userId}​/items​/{itemId}​/contents​/{contentId}​/pages​/{pageId}​/events​/start
 #### PUT ​/v1​/users​/{userId}​/items​/{itemId}​/contents​/{contentId}​/pages​/{pageId}​/events​/stop
 #### PUT ​/v1​/users​/{userId}​/initialize
@@ -51,22 +66,13 @@ Authorization: JWT <token retrieved from login call>
 #### POST ​/v1​/contents
 #### PUT ​/v1​/contents​/import
 #### POST ​/v1​/contents​/upload
-#### GET ​/v1​/contents​/{contentId}
-#### GET ​/v1​/contents​/{contentId}​/pages
-#### GET ​/v1​/contents​/{contentId}​/pages​/{pageId}​/events
+
 ### Items
-#### GET ​/v1​/items​/search
-#### GET ​/v1​/items​/{itemId}
 #### POST ​/v1​/items
-#### GET ​/v1​/items​/{itemId}​/versions
 #### POST ​/v1​/items​/versions
 #### PUT ​/v1​/items​/versions​/{versionId}​/review-action
+
 ### Territories
-#### GET ​/v1​/territories​/search
-#### GET ​/v1​/territories​/{territoryId}
-#### GET ​/v1​/territories​/{territoryId}​/spaces
-#### GET ​/v1​/territories​/{territoryId}​/spaces​/{spaceId}
-#### GET ​/v1​/territories​/{territoryId}​/citizens​/search
 #### POST ​/v1​/territories
 
 
