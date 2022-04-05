@@ -7,7 +7,71 @@
 # t2 API
 ## Introduction
 Welcome to the API docs for T2 World. We aim to highlight all the endpoints which are exposed on the public API and explain how to use them and what they return.
+The protocols have two categories of APIs: one with public accessibility, one with logged in user as authentication in header.
+These two set of APIs does NOT represents exactly the counter part of Blockchain APIs for Read & Write.
+The sets of API requires user token in header, representing any call that needs to identify the caller identity. This does not imply the API has the capability to perform a WRITE onto the blockchain.
+
+## Core Flow
+### Public APIs
+You call the following APIs without proceeding login call
+
+#### GET ​/v1​/world​/stats
+#### GET /v1​/world​/stats-events
+#### PUT ​/v1​/world​/subscribe
+#### GET ​/v1​/world​/subscribers
+#### GET ​/v1​/world​/users
+
+### Authenticated APIs
+### Login As First Call
+#### POST /v1​/auth​/login
+
+### Authenticated APIs
+The following APIs requires header being set to
+```
+Authorization: JWT <token retrieved from login call>
+```
+
+### Users
+#### GET ​/v1​/users​/my-passport
+#### PATCH /v1​/users​/my-passport
+#### GET ​/v1​/users​/my-footsteps
+#### GET ​/v1​/users​/my-items
+#### GET ​/v1​/users​/my-webpaper
+#### GET ​/v1​/users​/{userId}
+#### GET ​/v1​/users​/{userId}​/stats-events
+#### GET ​/v1​/users​/{userId}​/events
+#### GET ​/v1​/users​/{userId}​/items​/{itemId}​/contents​/{contentId}​/pages​/{pageId}​/stats
+#### PUT ​/v1​/users​/{userId}​/items​/{itemId}​/contents​/{contentId}​/pages​/{pageId}​/events​/start
+#### PUT ​/v1​/users​/{userId}​/items​/{itemId}​/contents​/{contentId}​/pages​/{pageId}​/events​/stop
+#### PUT ​/v1​/users​/{userId}​/initialize
+#### PUT ​/v1​/users​/{userId}​/items​/{itemId}​/contents​/{contentId}​/pages​/{pageId}​/sync-stats
+#### PUT ​/v1​/users​/{userId}​/sync-stats
+
+### Contents
+#### POST ​/v1​/contents
+#### PUT ​/v1​/contents​/import
+#### POST ​/v1​/contents​/upload
+#### GET ​/v1​/contents​/{contentId}
+#### GET ​/v1​/contents​/{contentId}​/pages
+#### GET ​/v1​/contents​/{contentId}​/pages​/{pageId}​/events
+### Items
+#### GET ​/v1​/items​/search
+#### GET ​/v1​/items​/{itemId}
+#### POST ​/v1​/items
+#### GET ​/v1​/items​/{itemId}​/versions
+#### POST ​/v1​/items​/versions
+#### PUT ​/v1​/items​/versions​/{versionId}​/review-action
+### Territories
+#### GET ​/v1​/territories​/search
+#### GET ​/v1​/territories​/{territoryId}
+#### GET ​/v1​/territories​/{territoryId}​/spaces
+#### GET ​/v1​/territories​/{territoryId}​/spaces​/{spaceId}
+#### GET ​/v1​/territories​/{territoryId}​/citizens​/search
+#### POST ​/v1​/territories
+
+
 ## API links
+[api.t2.world](https://hvc0cu76ch.execute-api.ap-northeast-1.amazonaws.com/Prod/swagger/index.html)
 
 # t2 Smart Contracts
 ## Introduction
